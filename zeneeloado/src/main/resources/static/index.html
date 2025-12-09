@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <title>Zene – Előadó CRUD</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+    <h1>Zene – Előadó CRUD</h1>
+    <nav>
+        <button id="nav-artists" class="nav-button active">Előadók</button>
+        <button id="nav-songs" class="nav-button">Dalok</button>
+    </nav>
+</header>
+
+<main>
+    <!-- ELŐADÓK OLDAL -->
+    <section id="page-artists" class="page visible">
+        <h2>Előadók</h2>
+
+        <section class="form-section">
+            <h3>Új előadó / Szerkesztés</h3>
+            <form id="artist-form">
+                <input type="hidden" id="artist-id">
+                <div class="form-row">
+                    <label for="artist-name">Név:</label>
+                    <input type="text" id="artist-name" required>
+                </div>
+                <div class="form-row">
+                    <label for="artist-country">Ország:</label>
+                    <input type="text" id="artist-country">
+                </div>
+                <div class="form-actions">
+                    <button type="submit" id="artist-save-btn">Mentés</button>
+                    <button type="button" id="artist-cancel-btn" class="secondary">Mégse</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="list-section">
+            <h3>Előadók listája</h3>
+            <table>
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Név</th>
+                    <th>Ország</th>
+                    <th>Műveletek</th>
+                </tr>
+                </thead>
+                <tbody id="artist-table-body">
+                </tbody>
+            </table>
+        </section>
+    </section>
+
+    <!-- DALOK OLDAL -->
+    <section id="page-songs" class="page">
+        <h2>Dalok</h2>
+
+        <section class="form-section">
+            <h3>Új dal / Szerkesztés</h3>
+            <form id="song-form">
+                <input type="hidden" id="song-id">
+                <div class="form-row">
+                    <label for="song-title">Cím:</label>
+                    <input type="text" id="song-title" required>
+                </div>
+                <div class="form-row">
+                    <label for="song-year">Megjelenés éve:</label>
+                    <input type="number" id="song-year" min="1900" max="2100">
+                </div>
+                <div class="form-row">
+                    <label for="song-genre">Műfaj:</label>
+                    <input type="text" id="song-genre">
+                </div>
+                <div class="form-actions">
+                    <button type="submit" id="song-save-btn">Mentés</button>
+                    <button type="button" id="song-cancel-btn" class="secondary">Mégse</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="list-section">
+            <h3>Dalok listája</h3>
+            <table>
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Cím</th>
+                    <th>Év</th>
+                    <th>Műfaj</th>
+                    <th>Előadók</th>
+                    <th>Műveletek</th>
+                </tr>
+                </thead>
+                <tbody id="song-table-body">
+                </tbody>
+            </table>
+        </section>
+
+        <section class="form-section">
+            <h3>Előadó hozzárendelése dalhoz</h3>
+            <form id="assign-form">
+                <div class="form-row">
+                    <label for="assign-song">Dal:</label>
+                    <select id="assign-song" required></select>
+                </div>
+                <div class="form-row">
+                    <label for="assign-artist">Előadó:</label>
+                    <select id="assign-artist" required></select>
+                </div>
+                <div class="form-actions">
+                    <button type="submit">Hozzárendelés</button>
+                </div>
+            </form>
+        </section>
+        <section class="form-section">
+            <h3>Előadó eltávolítása dalról</h3>
+            <form id="unassign-form">
+                <div class="form-row">
+                    <label for="unassign-song">Dal:</label>
+                    <select id="unassign-song" required></select>
+                </div>
+                <div class="form-row">
+                    <label for="unassign-artist">Előadó:</label>
+                    <select id="unassign-artist" required></select>
+                </div>
+                <div class="form-actions">
+                    <button type="submit">Eltávolítás</button>
+                </div>
+            </form>
+        </section>
+    </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
